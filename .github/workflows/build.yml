@@ -27,6 +27,15 @@ jobs:
       - name: Generate Android project files
         run: flutter create . --project-name p_music --org com.pmusic.app --platforms android
 
+      - name: Update Kotlin version
+        run: |
+          if [ -f android/settings.gradle ]; then
+            sed -i 's/id "org.jetbrains.kotlin.android" version ".*"/id "org.jetbrains.kotlin.android" version "2.1.0"/g' android/settings.gradle
+          fi
+          if [ -f android/build.gradle ]; then
+            sed -i "s/ext.kotlin_version = '.*'/ext.kotlin_version = '2.1.0'/g" android/build.gradle
+          fi
+
       - name: Install dependencies
         run: flutter pub get
 
