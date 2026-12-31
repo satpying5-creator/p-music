@@ -25,7 +25,7 @@ jobs:
           channel: 'stable'
 
       - name: Generate Android project files
-        run: flutter create . --org com.pmusic.app --platforms android
+        run: flutter create . --project-name p_music --org com.pmusic.app --platforms android
 
       - name: Install dependencies
         run: flutter pub get
